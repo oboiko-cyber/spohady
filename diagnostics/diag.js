@@ -4,7 +4,7 @@
   const out = document.getElementById('report');
   const btn = document.getElementById('launch');
   const log = (m, cls) => { const li = document.createElement('li'); li.textContent = m; if (cls) li.className = cls; out.appendChild(li); };
-  const P5 = 'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js';
+  const P5 = D.p5 || 'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js';
   const P5S = 'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/addons/p5.sound.min.js';
 
   function load(src) {
@@ -25,6 +25,7 @@
     D.notes.forEach(n => log(n, 'warn'));
     btn.disabled = blocked;
     document.getElementById('status').textContent = blocked ? 'BLOCKED: missing author asset' : 'Готово до запуску за кліком';
+    return blocked;
   }
   btn.addEventListener('click', async () => {
     btn.disabled = true;
@@ -36,5 +37,15 @@
       log('Скетч запущено: ' + D.sketch, 'ok');
     } catch (e) { log('FAIL: ' + e.message, 'bad'); }
   });
-  inventory();
+  // Вбудований режим (iframe на сайті): без службового звіту; автозапуск, якщо немає камери
+  if (window.self !== window.top) {
+    document.body.classList.add('embed');
+    const st = document.createElement('style');
+    st.textContent = 'body.embed{padding:0;margin:0;background:#000;overflow:hidden}body.embed>*:not(script):not(canvas):not(main):not(.keep){display:none!important}' +
+      'body.embed.needs-click #launchWrap{display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center}body.embed canvas{display:block;margin:0 auto}';
+    document.head.appendChild(st);
+    if (!D.autostart) { document.body.classList.add('needs-click'); const w = btn.parentElement; w.id = 'launchWrap'; }
+  }
+  inventory().then(() => { if (document.body.classList.contains('embed') && D.autostart && !btn.disabled) btn.click(); });
+  btn.addEventListener('click', () => document.body.classList.remove('needs-click'));
 })();
