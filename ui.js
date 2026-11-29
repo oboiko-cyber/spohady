@@ -229,7 +229,7 @@
     $('expHint').textContent = '';
     $('viewArtworkBtn').hidden = !!w.isEnvironment;
   }
-  const EMBED = { meninas: 'diagnostics/meninas/index.html', telephone: 'diagnostics/telephone.html', vtrchannia: 'diagnostics/vtrchannia/index.html', freed_time: 'assets/p5/freed_time/index.html', resononsense: 'diagnostics/resononsense/index.html' }; // p5-роботи з авторськими файлами в підпапках diagnostics/
+  const EMBED = { meninas: 'diagnostics/meninas.html', telephone: 'diagnostics/telephone.html' }; // vtrchannia, resononsense: без авторських файлів нічого не відтворюють — заглушка
   function stopEmbed() { $('artGallery').querySelectorAll('video').forEach(v => v.pause()); $('artGallery').replaceChildren(); }
   function renderArtwork() {
     const w = currentWork;
