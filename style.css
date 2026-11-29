@@ -111,3 +111,8 @@ button.primary { background:rgba(180,83,9,.55) !important; border:1px solid rgba
 
 .panel:has(.art-embed) { width:min(72rem,100%); }
 .art-embed { height:min(72vh, 52vw); min-height:320px; }
+
+/* Вікно твору з p5: iframe завжди повністю вміщується у видиму область (разом із нижніми кнопками) */
+.panel:has(.art-embed) { max-height:98vh; }
+.panel:has(.art-embed) .art-gallery { flex:0 0 auto; }
+.art-embed { height:calc(98vh - 14rem); min-height:260px; max-height:58vw; }
